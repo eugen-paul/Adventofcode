@@ -1,0 +1,1 @@
+[Advent of Code Year 2026 Day 1](https://adventofcode.com/2026/day/1)
