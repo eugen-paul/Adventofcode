@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
@@ -70,5 +71,9 @@ public final class FileReaderHelper {
         }
 
         return responseData;
+    }
+
+    public static List<String> readInputToList(String in){
+        return Arrays.stream(in.split("\n")).toList();
     }
 }

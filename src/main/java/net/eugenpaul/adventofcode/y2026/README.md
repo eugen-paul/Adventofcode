@@ -1,12 +1,12 @@
 # Solutions
 
-## Progress: Year 2026 [2/24]
+## Progress: Year 2026 [6/24]
 
 | Day | Status | Link                                 |
 | --- | ------ | ------------------------------------ |
 | 1   | ⭐⭐   | [Day 1: Dusty Shed](day1)            |
 | 2   | ⭐⭐   | [Day 2 : Fulminating Farmland](day2) |
-| 3   |        | [Day 3 :](day3)                      |
+| 3   | ⭐⭐   | [Day 3 : Foggy Forest](day3)         |
 | 4   |        | [Day 4 :](day4)                      |
 | 5   |        | [Day 5 :](day5)                      |
 | 6   |        | [Day 6 :](day6)                      |
