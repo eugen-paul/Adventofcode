@@ -6,6 +6,7 @@ import static net.eugenpaul.adventofcode.helper.MathHelper.*;
 import static net.eugenpaul.adventofcode.helper.StringConverter.*;
 
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -25,7 +26,8 @@ public class Day6 extends SolutionTemplate {
     @Getter
     private String totalScore2;
 
-    private record P(int next, int len){}
+    private record P(int next, int len) {
+    }
 
     public static void main(String[] args) {
         Day6 puzzle = new Day6();
@@ -49,17 +51,14 @@ public class Day6 extends SolutionTemplate {
 
         Map<Integer, Set<Integer>> mm = getMm(eventData);
 
-        List<Integer> ecke = mm.entrySet().stream()
-                                          .filter(d -> d.getValue().size() == 2)
-                                          .map(d->d.getKey())
-                                          .toList();
+        List<Integer> ecke = mm.entrySet().stream().filter(d -> d.getValue().size() == 2).map(d -> d.getKey()).toList();
 
         int wh = (int) Math.sqrt(mm.size());
 
-        int dist = (wh/2) * 2;
+        int dist = (wh / 2) * 2;
 
-        for(var p: mm.keySet()){
-            if(ecke.stream().allMatch(e -> getLen(mm, e, p) == dist)){
+        for (var p : mm.keySet()) {
+            if (ecke.stream().allMatch(e -> getLen(mm, e, p) == dist)) {
                 response = p;
                 break;
             }
@@ -93,8 +92,8 @@ public class Day6 extends SolutionTemplate {
         return mm;
     }
 
-    private int getLen(Map<Integer, Set<Integer>> mm, int from, int to){
-        if(from == to){
+    private int getLen(Map<Integer, Set<Integer>> mm, int from, int to) {
+        if (from == to) {
             return 0;
         }
 
@@ -102,21 +101,21 @@ public class Day6 extends SolutionTemplate {
         seen.add(from);
 
         List<P> next = new LinkedList<>();
-        for(var t: mm.get(from)){
+        for (var t : mm.get(from)) {
             next.add(new P(t, 1));
         }
 
-        while(!next.isEmpty()){
+        while (!next.isEmpty()) {
             var n = next.removeFirst();
-            if(n.next == to){
+            if (n.next == to) {
                 return n.len;
             }
-            if(seen.contains(n.next)){
+            if (seen.contains(n.next)) {
                 continue;
             }
             seen.add(n.next);
-            for(var t: mm.get(n.next)){
-                next.add(new P(t, n.len+1));
+            for (var t : mm.get(n.next)) {
+                next.add(new P(t, n.len + 1));
             }
 
         }
@@ -151,31 +150,13 @@ public class Day6 extends SolutionTemplate {
 
         Map<Integer, Set<Integer>> mm = getMm(eventData);
 
-        List<Integer> ecke = mm.entrySet().stream()
-                                          .filter(d -> d.getValue().size() == 2)
-                                          .map(d->d.getKey())
-                                          .toList();
+        List<Integer> ecken = mm.entrySet().stream().filter(d -> d.getValue().size() == 2).map(d -> d.getKey()).toList();
 
-        Set<SimplePos> ecke0 = getPosiblePos(mm, ecke.get(0));
-        Set<SimplePos> ecke1 = getPosiblePos(mm, ecke.get(1));
-        Set<SimplePos> ecke2 = getPosiblePos(mm, ecke.get(2));
-        Set<SimplePos> ecke3 = getPosiblePos(mm, ecke.get(3));
-
-        int wh = (int) Math.sqrt(mm.size());
-
-        SimplePos eckeObenLinks = null;
-
-        for(var e1: ecke2){
-            for(var e2: ecke0){
-                if(e2.getY() - e1.getY() == wh-1 && e2.getX() == e1.getX()){
-                    eckeObenLinks = e1;
-                }
-            }
-        }
+        SimplePos eckeObenLinks = getEckeObenLinks(mm, ecken);
 
         Set<SimplePos> p2026 = getPosiblePos(mm, 2026);
-        
-        var l4 = getLen(mm, ecke.get(2), 2026);
+
+        var l4 = getLen(mm, ecken.get(2), 2026);
         Set<SimplePos> p4 = getAllPointOfDist(eckeObenLinks, l4);
 
         p2026.removeIf(p -> !p4.contains(p));
@@ -186,7 +167,32 @@ public class Day6 extends SolutionTemplate {
         return response;
     }
 
-    private Set<SimplePos> getPosiblePos(Map<Integer, Set<Integer>> mm, Integer point){
+    private SimplePos getEckeObenLinks(Map<Integer, Set<Integer>> mm, List<Integer> ecken) {
+        Set<SimplePos> ecke0 = getPosiblePos(mm, ecken.get(0));
+        Set<SimplePos> ecke1 = getPosiblePos(mm, ecken.get(1));
+        Set<SimplePos> ecke2 = getPosiblePos(mm, ecken.get(2));
+        Set<SimplePos> ecke3 = getPosiblePos(mm, ecken.get(3));
+
+        List<Set<SimplePos>> eckenNachMinX = new LinkedList<>(List.of(ecke0, ecke1, ecke2, ecke3));
+        eckenNachMinX.sort(Comparator.comparingInt(ecke -> ecke.stream().mapToInt(SimplePos::getX).min().orElseThrow()));
+
+        Set<SimplePos> inSet1 = eckenNachMinX.get(0);
+        Set<SimplePos> inSet2 = eckenNachMinX.get(1);
+
+        int wh = (int) Math.sqrt(mm.size());
+
+        for (var p1 : inSet1) {
+            for (var p2 : inSet2) {
+                if (Math.abs(p2.getY() - p1.getY()) == wh - 1 && p2.getX() == p1.getX()) {
+                    return p1.getY() < p2.getY() ? p1 : p2;
+                }
+            }
+        }
+
+        throw new IllegalArgumentException(":/");
+    }
+
+    private Set<SimplePos> getPosiblePos(Map<Integer, Set<Integer>> mm, Integer point) {
         var distTo1 = getLen(mm, point, 1);
         var distTo2 = getLen(mm, point, 2);
         var distTo3 = getLen(mm, point, 3);
@@ -201,13 +207,13 @@ public class Day6 extends SolutionTemplate {
         return pointsFrom1;
     }
 
-    private Set<SimplePos> getAllPointOfDist(SimplePos from, int len){
+    private Set<SimplePos> getAllPointOfDist(SimplePos from, int len) {
         Set<SimplePos> resposne = new HashSet<>();
-        for(int i = 0; i <= len; i++){
-            resposne.add(from.addNew(new SimplePos(i, len-i)));
-            resposne.add(from.addNew(new SimplePos(i, -len+i)));
-            resposne.add(from.addNew(new SimplePos(-i, len-i)));
-            resposne.add(from.addNew(new SimplePos(-i, -len+i)));
+        for (int i = 0; i <= len; i++) {
+            resposne.add(from.addNew(new SimplePos(i, len - i)));
+            resposne.add(from.addNew(new SimplePos(i, -len + i)));
+            resposne.add(from.addNew(new SimplePos(-i, len - i)));
+            resposne.add(from.addNew(new SimplePos(-i, -len + i)));
         }
         return resposne;
     }
