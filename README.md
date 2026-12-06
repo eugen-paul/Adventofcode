@@ -6,7 +6,7 @@ One folder for each year. One folder for each event. Resource folder contains my
 
 ## Progress
 
-[Solutions 2026 - **10/24**⭐](src/main/java/net/eugenpaul/adventofcode/y2026)
+[Solutions 2026 - **12/24**⭐](src/main/java/net/eugenpaul/adventofcode/y2026)
 
 [Solutions 2025 - **24/24**⭐](src/main/java/net/eugenpaul/adventofcode/y2025)
 

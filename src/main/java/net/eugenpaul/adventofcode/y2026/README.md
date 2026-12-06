@@ -1,6 +1,6 @@
 # Solutions
 
-## Progress: Year 2026 [10/24]
+## Progress: Year 2026 [12/24]
 
 | Day | Status | Link                                 |
 | --- | ------ | ------------------------------------ |
@@ -9,7 +9,7 @@
 | 3   | ⭐⭐   | [Day 3 : Foggy Forest](day3)         |
 | 4   | ⭐⭐   | [Day 4 : Perilous Pier](day4)        |
 | 5   | ⭐⭐   | [Day 5 : Rhythmic Factory](day5)     |
-| 6   |        | [Day 6 :](day6)                      |
+| 6   | ⭐⭐   | [Day 6 : Obscured Airfield](day6)    |
 | 7   |        | [Day 7 :](day7)                      |
 | 8   |        | [Day 8 :](day8)                      |
 | 9   |        | [Day 9 :](day9)                      |
