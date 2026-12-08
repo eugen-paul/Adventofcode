@@ -54,47 +54,6 @@ public class Day8 extends SolutionTemplate {
         return response;
     }
 
-    public String doPuzzle2b(List<String> eventData) {
-        String response = eventData.get(0).split(" ")[1];
-        long start = Integer.parseInt(eventData.get(1).split(" ")[2]) + 100_000_000_000_000L;
-        int len = Integer.parseInt(eventData.get(2).split(" ")[2]);
-
-        int curRepPosition = 1;
-        int lastRepPosition = -1;
-
-        int lastChecked = 0;
-
-        for (int i = 0; true; i++) {
-            StringBuilder suffix = new StringBuilder(response.substring(i, i + i + 1));
-            response = response + suffix.reverse();
-
-            for (int pos = lastChecked + 1; pos < response.length() / 2; pos++) {
-                char[] prefix = response.substring(0, pos).toCharArray();
-                boolean ok = true;
-                for (int p = i; p < response.length(); p++) {
-                    if (prefix[p % pos] != response.charAt(pos)) {
-                        ok = false;
-                        break;
-                    }
-                }
-                if (ok) {
-                    System.out.println("ok");
-                }
-
-                lastChecked = pos;
-            }
-
-            if (lastRepPosition == curRepPosition) {
-                break;
-            }
-        }
-
-        // response = response.substring(start - 1, start + len - 1);
-
-        logger.log(Level.INFO, "Solution 2 " + response);
-        return response;
-    }
-
     public String doPuzzle2(List<String> eventData) {
         String response = "";
         String seed = eventData.get(0).split(" ")[1];
@@ -104,17 +63,6 @@ public class Day8 extends SolutionTemplate {
         for (int i = 0; i < len; i++) {
             response += charAtPos(start + i - 1, seed.toCharArray());
         }
-
-        // char c1 = charAtPos(start - 1, response.toCharArray());
-        // char c2 = charAtPos(start + 1 - 1, response.toCharArray());
-        // char c3 = charAtPos(start + 2 - 1, response.toCharArray());
-        // char c4 = charAtPos(start + 3 - 1, response.toCharArray());
-        // char c5 = charAtPos(start + 4 - 1, response.toCharArray());
-        // char c6 = charAtPos(start + 5 - 1, response.toCharArray());
-        // char c7 = charAtPos(start + 6 - 1, response.toCharArray());
-        // char c8 = charAtPos(start + 7 - 1, response.toCharArray());
-
-        // response = "" + c1 + c2 + c3 + c4 + c5 + c6 + c7 + c8;
 
         logger.log(Level.INFO, "Solution 2 " + response);
         return response;
@@ -130,7 +78,6 @@ public class Day8 extends SolutionTemplate {
         for (long n = 1; n < 1_000_000_000_000L; n++) {
             long s = (n + 1L) * n / 2L;
             if (s > ohneSeed) {
-                System.out.println("n: " + n);
                 long fullLen = s + seed.length;
 
                 long posInWindow = n - (fullLen - pos);

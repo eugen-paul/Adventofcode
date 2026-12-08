@@ -31,6 +31,6 @@ class Day8Test {
         assertTrue(event.doPuzzleFromData(eventData));
 
         assertEquals("jbcdhvdfvbcdfnjb", event.getTotalScore());
-        //assertEquals(0, event.getTotalScore2());
+        assertEquals("fdhvnjbbvfnjbcdh", event.getTotalScore2());
     }
 }
