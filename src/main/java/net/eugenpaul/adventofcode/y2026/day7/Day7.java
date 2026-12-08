@@ -305,6 +305,21 @@ public class Day7 extends SolutionTemplate {
         // var tttt2 = sames.get("VS");
         // var tttt3 = sames.get("HRMNK");
 
+        for (var bb : betweens.entrySet()) {
+            var v = bb.getValue();
+            var a = v.get(0).split(" ")[0];
+            var b = v.get(0).split(" ")[1];
+            if(sames.get(bb.getKey()).contains(a)){
+                System.out.println("ka");
+            }
+            if(sames.get(bb.getKey()).contains(b)){
+                System.out.println("kb");
+            }
+            if(sames.get(a).contains(b)){
+                System.out.println("ab");
+            }
+        }
+
         if (sames.containsKey("VWVF")) {
             var vv = sames.get("VWVF");
             System.out.println("1");
@@ -362,7 +377,7 @@ public class Day7 extends SolutionTemplate {
             var p0 = sames.get(l.points.get(0)).stream().sorted().findFirst().orElseThrow();
             var p1 = sames.get(l.points.get(1)).stream().sorted().findFirst().orElseThrow();
             var p2 = sames.get(l.points.get(2)).stream().sorted().findFirst().orElseThrow();
-            
+
             var ll = new Line();
             ll.points.add(p0);
             ll.points.add(p1);
