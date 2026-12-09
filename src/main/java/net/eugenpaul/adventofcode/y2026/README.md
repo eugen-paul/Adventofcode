@@ -1,6 +1,6 @@
 # Solutions
 
-## Progress: Year 2026 [15/24]
+## Progress: Year 2026 [17/24]
 
 | Day | Status | Link                                 |
 | --- | ------ | ------------------------------------ |
@@ -12,7 +12,7 @@
 | 6   | ⭐⭐   | [Day 6 : Obscured Airfield](day6)    |
 | 7   | ⭐     | [Day 7 : Lava Flows](day7)           |
 | 8   | ⭐⭐   | [Day 8 : Word Pass](day8)            |
-| 9   |        | [Day 9 :](day9)                      |
+| 9   | ⭐⭐   | [Day 9 : Peaceful Parlor](day9)      |
 | 10  |        | [Day 10:](day10)                     |
 | 11  |        | [Day 11:](day11)                     |
 | 12  |        | [Day 12:](day12)                     |
