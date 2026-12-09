@@ -260,13 +260,12 @@ public class Day9 extends SolutionTemplate {
                 }
 
                 List<SimplePos> dots = getDots(mm, x, y);
-                // System.out.println("1");
                 return fillAndCheck(mm, dots, cntObs);
             }
         }
 
         // do Full check
-        return fullCheck(mm, cntObs);
+        return preCheck(mm, cntObs);
     }
 
     private boolean preCheck(char[][] mm, long cntObs) {
@@ -327,69 +326,57 @@ public class Day9 extends SolutionTemplate {
         return uf.getComponents() - cntObs == 1;
     }
 
-    private boolean fullCheck(char[][] mm, long cntObs) {
-        Set<SimplePos> seen = new HashSet<>();
-        List<SimplePos> toCheck = new LinkedList<>();
-        toCheck.add(new SimplePos(0, 0));
+    // private boolean fullCheck(char[][] mm, long cntObs) {
+    //     Set<SimplePos> seen = new HashSet<>();
+    //     List<SimplePos> toCheck = new LinkedList<>();
+    //     toCheck.add(new SimplePos(0, 0));
 
-        while (!toCheck.isEmpty()) {
-            var cur = toCheck.removeFirst();
-            if (seen.contains(cur)) {
-                continue;
-            }
+    //     while (!toCheck.isEmpty()) {
+    //         var cur = toCheck.removeFirst();
+    //         if (seen.contains(cur)) {
+    //             continue;
+    //         }
 
-            if (cur.getY() == -1 || cur.getY() == mm.length || cur.getX() == -1 || cur.getX() == mm[0].length) {
-                continue;
-            }
+    //         if (cur.getY() == -1 || cur.getY() == mm.length || cur.getX() == -1 || cur.getX() == mm[0].length) {
+    //             continue;
+    //         }
 
-            seen.add(cur);
-            int x = cur.getX();
-            int y = cur.getY();
+    //         seen.add(cur);
+    //         int x = cur.getX();
+    //         int y = cur.getY();
 
-            switch (mm[y][x]) {
-            case '-':
-                toCheck.add(new SimplePos(x + 1, y));
-                toCheck.add(new SimplePos(x - 1, y));
-                break;
-            case '|':
-                toCheck.add(new SimplePos(x, y + 1));
-                toCheck.add(new SimplePos(x, y - 1));
-                break;
-            case 'F':
-                toCheck.add(new SimplePos(x + 1, y));
-                toCheck.add(new SimplePos(x, y + 1));
-                break;
-            case '7':
-                toCheck.add(new SimplePos(x - 1, y));
-                toCheck.add(new SimplePos(x, y + 1));
-                break;
-            case 'L':
-                toCheck.add(new SimplePos(x + 1, y));
-                toCheck.add(new SimplePos(x, y - 1));
-                break;
-            case 'J':
-                toCheck.add(new SimplePos(x - 1, y));
-                toCheck.add(new SimplePos(x, y - 1));
-                break;
-            default:
-                break;
-            }
-        }
+    //         switch (mm[y][x]) {
+    //         case '-':
+    //             toCheck.add(new SimplePos(x + 1, y));
+    //             toCheck.add(new SimplePos(x - 1, y));
+    //             break;
+    //         case '|':
+    //             toCheck.add(new SimplePos(x, y + 1));
+    //             toCheck.add(new SimplePos(x, y - 1));
+    //             break;
+    //         case 'F':
+    //             toCheck.add(new SimplePos(x + 1, y));
+    //             toCheck.add(new SimplePos(x, y + 1));
+    //             break;
+    //         case '7':
+    //             toCheck.add(new SimplePos(x - 1, y));
+    //             toCheck.add(new SimplePos(x, y + 1));
+    //             break;
+    //         case 'L':
+    //             toCheck.add(new SimplePos(x + 1, y));
+    //             toCheck.add(new SimplePos(x, y - 1));
+    //             break;
+    //         case 'J':
+    //             toCheck.add(new SimplePos(x - 1, y));
+    //             toCheck.add(new SimplePos(x, y - 1));
+    //             break;
+    //         default:
+    //             break;
+    //         }
+    //     }
 
-        // for (int y = 0; y < mm.length; y++) {
-        // for (int x = 0; x < mm[0].length; x++) {
-        // System.out.print("" + mm[y][x]);
-        // }
-        // System.out.println("");
-        // }
-        // System.out.println("---------------------------------------");
-
-        // MapOfSimplePos.printList(MapOfSimplePos.mapToPrintList(seen));
-
-        // System.out.println("---------------------------------------");
-
-        return seen.size() == mm.length * mm[0].length - cntObs;
-    }
+    //     return seen.size() == mm.length * mm[0].length - cntObs;
+    // }
 
     private boolean fillAndCheck(char[][] mm, List<SimplePos> pos, long cntObs) {
         if (pos.isEmpty()) {
