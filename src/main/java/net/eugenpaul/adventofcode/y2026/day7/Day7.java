@@ -11,6 +11,7 @@ import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.logging.Level;
@@ -658,31 +659,31 @@ public class Day7 extends SolutionTemplate {
         Map<String, Set<Instruction>> allInstructionsDistinct = reduce(uf, allPoints, allInstructions);
 
         // for (var instEntry : allInstructionsDistinct.entrySet()) {
-        //     for (var inst : instEntry.getValue()) {
-        //         if (inst.type != InstType.BETWEEN) {
-        //             continue;
-        //         }
-        //         int cId = uf.find(allPoints.indexOf(instEntry.getKey()));
-        //         int aId = uf.find(allPoints.indexOf(inst.a));
-        //         int bId = uf.find(allPoints.indexOf(inst.b));
+        // for (var inst : instEntry.getValue()) {
+        // if (inst.type != InstType.BETWEEN) {
+        // continue;
+        // }
+        // int cId = uf.find(allPoints.indexOf(instEntry.getKey()));
+        // int aId = uf.find(allPoints.indexOf(inst.a));
+        // int bId = uf.find(allPoints.indexOf(inst.b));
 
-        //         if(cId == aId){
-        //             System.out.println("CA");
-        //         }
-        //         if(aId == bId){
-        //             System.out.println("AB");
-        //         }
-        //         if(cId == bId){
-        //             System.out.println("CB");
-        //         }
-        //     }
+        // if(cId == aId){
+        // System.out.println("CA");
+        // }
+        // if(aId == bId){
+        // System.out.println("AB");
+        // }
+        // if(cId == bId){
+        // System.out.println("CB");
+        // }
+        // }
         // }
 
-        System.out.println(uf.find(allPoints.indexOf("QNBVHN")));
-        System.out.println(uf.find(allPoints.indexOf("BQV")));
-        System.out.println(uf.find(allPoints.indexOf("KG")));
-        System.out.println(uf.find(allPoints.indexOf("SH")));
-        
+        // System.out.println(uf.find(allPoints.indexOf("QNBVHN")));
+        // System.out.println(uf.find(allPoints.indexOf("BQV")));
+        // System.out.println(uf.find(allPoints.indexOf("KG")));
+        // System.out.println(uf.find(allPoints.indexOf("SH")));
+
         // System.out.println(uf.find(allPoints.indexOf("PP")));
         // System.out.println(uf.find(allPoints.indexOf("BQV")));
         // System.out.println(uf.find(allPoints.indexOf("SD")));
@@ -690,6 +691,27 @@ public class Day7 extends SolutionTemplate {
         // System.out.println(uf.find(allPoints.indexOf("QPPW")));
 
         Map<String, SimplePos> loc = new TreeMap<>();
+
+        /**
+         * OMG. After spending a very long time examining the output of this function, I realized that additional relationships between the points can be defined. 
+         *   GWKNQQ[-] is between KHFJ[-] and KKFKMP[-] --
+         *   GWKNQQ[-] is between WNG[-] and NSMTRQ[-]   |
+         *   GWKNQQ[-] is between MFDRG[-] and RK[-]     |
+         *   GWKNQQ[-] is between PB[-] and JK[-]        |
+         *                                               |
+         *   KHFJ[-] is -166,190 from HVGWP[-]  <--------+  --+
+         *   KKFKMP[-] is -166,190 from BNNF[-] <--------+  --|
+         *                                                    |
+         *   GQTJW[-] is between BNNF[-] and HVGWP[-]  <------+
+         * 
+         *   If GWKNQQ lies between KHFJ and KKFKMP, 
+         *   and both points are equidistant (-166,190) from HVGWP and BNNF, 
+         *   and GQTJW lies between HVGWP and BNNF, 
+         *   then GWKNQQ is also equidistant (-166,190) from GQTJW.
+         */
+        // printInst(allInstructionsDistinct, loc);
+
+        addVerschiebung(allInstructionsDistinct);
 
         for (var instr : allInstructionsDistinct.entrySet()) {
             String curKey = instr.getKey();
@@ -709,17 +731,102 @@ public class Day7 extends SolutionTemplate {
 
         logger.log(Level.INFO, "Solution 1 " + p.getX() + "," + p.getY());
 
-        while (!loc.containsKey("X") && !loc.containsKey("KNHJVG")) {
-            doDiff2(loc, allInstructionsDistinct);
-            doBetweens2(loc, allInstructionsDistinct);
-            allInstructionsDistinct.entrySet().removeIf(e -> loc.containsKey(e.getKey()));
+        Set<String> allXs = new HashSet<>();
+        int xParent = uf.find(allPoints.indexOf("X"));
+        for(int i = 0; i < allPoints.size(); i++){
+            int curParent = uf.find(i);
+            if(curParent == xParent){
+                allXs.add(allPoints.get(i));
+            }
         }
 
-        p = loc.get("X");
+        while (loc.keySet().stream().noneMatch(k -> allXs.contains(k))) {
+            doDiff2(loc, allInstructionsDistinct);
+            doBetweens2(loc, allInstructionsDistinct);
+            // allInstructionsDistinct.entrySet().removeIf(e -> loc.containsKey(e.getKey()));
+        }
+
+        p = loc.entrySet().stream().filter(k -> allXs.contains(k.getKey())).findAny().orElseThrow().getValue();
 
         logger.log(Level.INFO, "Solution 2 " + p.getX() + "," + p.getY());
 
         return p.getX() + "," + p.getY();
+    }
+
+    private void printInst(Map<String, Set<Instruction>> allInstructionsDistinct, Map<String, SimplePos> loc) {
+        for (var instEntry : allInstructionsDistinct.entrySet()) {
+            for (var inst : instEntry.getValue()) {
+                switch (inst.type) {
+                case POINT:
+                    System.out.println(instEntry.getKey() + status(loc, instEntry.getKey()) + " is at " + inst.point.getX() + "," + inst.point.getY());
+                    break;
+                case DIFF:
+                    System.out.println(instEntry.getKey() + status(loc, instEntry.getKey()) + " is " + inst.point.getX() + "," + inst.point.getY() + " from "
+                            + inst.a + status(loc, inst.a));
+                    break;
+                case BETWEEN:
+                    System.out.println(instEntry.getKey() + status(loc, instEntry.getKey()) + " is between " + inst.a + status(loc, inst.a) + " and " + inst.b
+                            + status(loc, inst.b));
+                    break;
+                default:
+                    break;
+                }
+            }
+        }
+    }
+
+    private String status(Map<String, SimplePos> loc, String key) {
+        return Optional.ofNullable(loc.get(key)).map(k -> "[x]").orElse("[-]");
+    }
+
+    private void addVerschiebung(Map<String, Set<Instruction>> allInstructions) {
+        Map<String, String> bb = new TreeMap<>();
+
+        for (var pointEntry : allInstructions.entrySet()) {
+            for (var inst : pointEntry.getValue()) {
+                if (inst.type != InstType.BETWEEN) {
+                    continue;
+                }
+                bb.put(inst.a + " " + inst.b, pointEntry.getKey());
+                bb.put(inst.b + " " + inst.a, pointEntry.getKey());
+            }
+        }
+
+        Map<String, Set<Instruction>> toAdd = new HashMap<>();
+
+        for (var pointEntry : allInstructions.entrySet()) {
+            for (var inst : pointEntry.getValue()) {
+                if (inst.type != InstType.BETWEEN) {
+                    continue;
+                }
+
+                if (!allInstructions.containsKey(inst.a) || !allInstructions.containsKey(inst.b)) {
+                    continue;
+                }
+                var v1 = allInstructions.get(inst.a).stream().filter(i -> i.type == InstType.DIFF).findFirst().orElse(null);
+                var v2 = allInstructions.get(inst.b).stream().filter(i -> i.type == InstType.DIFF).findFirst().orElse(null);
+                if (v1 == null || v2 == null || !v1.point.equals(v2.point)) {
+                    continue;
+                }
+
+                if (!bb.containsKey(v1.a + " " + v2.a)) {
+                    continue;
+                }
+
+                toAdd.computeIfAbsent(pointEntry.getKey(), k -> new HashSet<>())
+                        .add(new Instruction(InstType.DIFF, v1.point.copy(), bb.get(v1.a + " " + v2.a), null));
+                toAdd.computeIfAbsent(bb.get(v1.a + " " + v2.a), k -> new HashSet<>())
+                        .add(new Instruction(InstType.DIFF, v1.point.multNew(-1), pointEntry.getKey(), null));
+            }
+        }
+
+        for (var addEntry : toAdd.entrySet()) {
+            for (var inst : addEntry.getValue()) {
+                allInstructions.computeIfAbsent(addEntry.getKey(), k -> new HashSet<>()).add(inst);
+            }
+        }
+
+        System.out.println(123);
     }
 
     private Map<String, Set<Instruction>> reduce(UnionFind uf, List<String> allPoints, Map<String, Set<Instruction>> allInstructions) {

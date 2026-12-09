@@ -120,15 +120,27 @@ public class SimplePos implements DijkstraStepGen {
 
     public SimplePos addNew(SimplePos b) {
         return new SimplePos(//
-                x + b.x, //
-                y + b.y //
+            x + b.x, //
+            y + b.y //
         );
     }
 
     public SimplePos subNew(SimplePos b) {
         return new SimplePos(//
-                x - b.x, //
-                y - b.y //
+            x - b.x, //
+            y - b.y //
+        );
+    }
+
+    public void mult(int m) {
+        x *= m;
+        y *= m;
+    }
+
+    public SimplePos multNew(int m) {
+        return new SimplePos(//
+            x * m, //
+            y * m  //
         );
     }
 

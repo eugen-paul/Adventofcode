@@ -1,6 +1,6 @@
 # Solutions
 
-## Progress: Year 2026 [17/24]
+## Progress: Year 2026 [18/24]
 
 | Day | Status | Link                                 |
 | --- | ------ | ------------------------------------ |
@@ -10,7 +10,7 @@
 | 4   | ⭐⭐   | [Day 4 : Perilous Pier](day4)        |
 | 5   | ⭐⭐   | [Day 5 : Rhythmic Factory](day5)     |
 | 6   | ⭐⭐   | [Day 6 : Obscured Airfield](day6)    |
-| 7   | ⭐     | [Day 7 : Lava Flows](day7)           |
+| 7   | ⭐⭐   | [Day 7 : Lava Flows](day7)           |
 | 8   | ⭐⭐   | [Day 8 : Word Pass](day8)            |
 | 9   | ⭐⭐   | [Day 9 : Peaceful Parlor](day9)      |
 | 10  |        | [Day 10:](day10)                     |
