@@ -1,6 +1,6 @@
 # Solutions
 
-## Progress: Year 2026 [18/24]
+## Progress: Year 2026 [20/24]
 
 | Day | Status | Link                                 |
 | --- | ------ | ------------------------------------ |
@@ -13,7 +13,7 @@
 | 7   | ⭐⭐   | [Day 7 : Lava Flows](day7)           |
 | 8   | ⭐⭐   | [Day 8 : Word Pass](day8)            |
 | 9   | ⭐⭐   | [Day 9 : Peaceful Parlor](day9)      |
-| 10  |        | [Day 10:](day10)                     |
+| 10  | ⭐⭐   | [Day 10: Icy Expanse](day10)         |
 | 11  |        | [Day 11:](day11)                     |
 | 12  |        | [Day 12:](day12)                     |
 
