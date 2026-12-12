@@ -1,0 +1,1 @@
+[Advent of Code Year 2026 Day 12](https://adventofcode.com/2026/day/12)
