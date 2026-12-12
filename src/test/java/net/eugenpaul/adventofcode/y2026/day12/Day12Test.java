@@ -14,13 +14,7 @@ class Day12Test {
     @Test
     void testTest2026Day12_1() {
         Day12 event = new Day12();
-        assertEquals(0, event.doPuzzle1(FileReaderHelper.readListStringFromFile("y2026/day12/test_puzzle.txt")));
-    }
-
-    @Test
-    void testTest2026Day12_2() {
-        Day12 event = new Day12();
-        assertEquals(0, event.doPuzzle2(FileReaderHelper.readListStringFromFile("y2026/day12/test_puzzle.txt")));
+        assertEquals(19472200, event.doPuzzle1(FileReaderHelper.readListStringFromFile("y2026/day12/test_puzzle.txt")));
     }
 
     @Test
@@ -31,6 +25,5 @@ class Day12Test {
         assertTrue(event.doPuzzleFromData(eventData));
 
         assertEquals(0, event.getTotalScore());
-        //assertEquals(0, event.getTotalScore2());
     }
 }
