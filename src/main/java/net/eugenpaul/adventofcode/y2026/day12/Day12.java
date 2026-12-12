@@ -137,7 +137,7 @@ public class Day12 extends SolutionTemplate {
 
         hh.clear();
 
-        response = getCost(9, "T", Direction.W, Direction.E, 5, rooms) - 1;
+        response = getCost(9, "T", Direction.W, Direction.E, size, rooms) - 1;
 
         // for(var r: rooms1){
         // Map<String, Long> roomCosts1 = getRoomCosts(null, size, null);
@@ -285,7 +285,6 @@ public class Day12 extends SolutionTemplate {
                         toChech.add(wp);
                     }
                 }
-
             }
         }
 
