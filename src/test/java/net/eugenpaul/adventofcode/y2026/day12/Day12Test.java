@@ -24,6 +24,6 @@ class Day12Test {
         List<String> eventData = FileReaderHelper.readListStringFromFile("y2026/Day12/puzzle1.txt");
         assertTrue(event.doPuzzleFromData(eventData));
 
-        assertEquals(0, event.getTotalScore());
+        assertEquals(1081927349289874L, event.getTotalScore());
     }
 }

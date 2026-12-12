@@ -6,21 +6,18 @@ import static net.eugenpaul.adventofcode.helper.MathHelper.*;
 import static net.eugenpaul.adventofcode.helper.StringConverter.*;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
-import java.util.Queue;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.logging.Level;
 
 import lombok.Getter;
 import net.eugenpaul.adventofcode.helper.Direction;
-import net.eugenpaul.adventofcode.helper.MapOfSimplePos;
 import net.eugenpaul.adventofcode.helper.SimplePos;
 import net.eugenpaul.adventofcode.helper.SolutionTemplate;
 
@@ -32,12 +29,6 @@ public class Day12 extends SolutionTemplate {
     private long totalScore2;
 
     private record WayPoint(SimplePos pos, long cost) {
-    }
-
-    private record WayPointPart2(SimplePos pos, Direction fromDir, long cost) {
-    }
-
-    private record WayPointHash(SimplePos pos, Direction fromDir) {
     }
 
     private record H(int recursionsLeft, String roomName, Direction fromDir, Direction toDir) {
@@ -112,65 +103,15 @@ public class Day12 extends SolutionTemplate {
         cur.waysCosts = getWaysCosts(cur.mundane, cur.size);
         rooms.put(cur.name, cur);
 
-        // MapOfSimplePos.printList(MapOfSimplePos.mapToPrintList(rooms.get("T").mundane));
-        // System.out.println("------------------------------");
-        // MapOfSimplePos.printList(MapOfSimplePos.mapToPrintList(rooms.get("t").mundane));
-        // System.out.println("------------------------------");
-        // MapOfSimplePos.printList(MapOfSimplePos.mapToPrintList(rooms.get("9").mundane));
-        // System.out.println("------------------------------");
-        // MapOfSimplePos.printList(MapOfSimplePos.mapToPrintList(rooms.get("2").mundane));
-
-        // for (var r : rooms.entrySet()) {
-        // System.out.println("Room " + r.getKey());
-        // for (var w : r.getValue().waysCosts.entrySet()) {
-        // if (w.getKey().startsWith("E")) {
-        // System.out.print(w.getKey() + " " + w.getValue() + ", ");
-        // }
-        // }
-        // System.out.println();
-        // }
-
-        // check rooms:
-
-        // //step 1:
-        // List<String> rooms1 = rooms.keySet().stream().toList();
-
         hh.clear();
 
         response = getCost(9, "T", Direction.W, Direction.E, size, rooms) - 1;
-
-        // for(var r: rooms1){
-        // Map<String, Long> roomCosts1 = getRoomCosts(null, size, null);
-        // }
 
         logger.log(Level.INFO, "Solution 1 " + response);
         return response;
     }
 
     private Map<H, Long> hh = new HashMap<>();
-
-    // private void checkRoom(Map<String, Room> allRooms, String room, int size) {
-    // Map<SimplePos, Boolean> seen = new HashMap<>();
-    // for (int y = 0; y < size * 2 + 1; y++) {
-    // for (int x = 0; x < size * 2 + 1; x++) {
-    // seen.put(new SimplePos(x, y), false);
-    // }
-    // }
-
-    // List<SimplePos> toCheck = new LinkedList<>();
-    // toCheck.add(new SimplePos(0, size / 2));
-    // toCheck.add(new SimplePos(size / 2, 0));
-    // toCheck.add(new SimplePos(size - 1, size / 2));
-    // toCheck.add(new SimplePos(size / 2, size - 1));
-
-    // while(!toCheck.isEmpty()){
-    // var cur = toCheck.removeFirst();
-    // var curHash = new SimplePos(cur.getX(), cur.getY());
-    // if(seen.get(curHash).){
-
-    // }
-    // }
-    // }
 
     private Long getCost(int recursionsLeft, String roomName, Direction fromDir, Direction toDir, int size, Map<String, Room> rooms) {
         var hash = new H(recursionsLeft, roomName, fromDir, toDir);
@@ -189,33 +130,12 @@ public class Day12 extends SolutionTemplate {
 
         Room curRoom = rooms.get(roomName);
 
-        // var start = switch (fromDir) {
-        // case W -> new SimplePos(0, size / 2);
-        // case N -> new SimplePos(size / 2, 0);
-        // case E -> new SimplePos(size - 1, size / 2);
-        // case S -> new SimplePos(size / 2, size - 1);
-        // };
-
         var startPosition = switch (fromDir) {
         case W -> new SimplePos(0, size);
         case N -> new SimplePos(size, 0);
         case E -> new SimplePos(size * 2, size);
         case S -> new SimplePos(size, size * 2);
         };
-
-        // var end = switch (toDir) {
-        // case W -> new SimplePos(0, size / 2);
-        // case N -> new SimplePos(size / 2, 0);
-        // case E -> new SimplePos(size - 1, size / 2);
-        // case S -> new SimplePos(size / 2, size - 1);
-        // };
-
-        // var end = switch (toDir) {
-        // case W -> new SimplePos(-1, size / 2);
-        // case N -> new SimplePos(size / 2, -1);
-        // case E -> new SimplePos(size, size / 2);
-        // case S -> new SimplePos(size / 2, size);
-        // };
 
         var endPosition = switch (toDir) {
         case W -> new SimplePos(0, size);
@@ -341,77 +261,6 @@ public class Day12 extends SolutionTemplate {
                         }
 
                         if (m.contains(nb)) {
-                            continue;
-                        }
-
-                        var nextWay = new WayPoint(nb, cur.cost + 1);
-                        toChech.add(nextWay);
-                    }
-                }
-
-                if (cost != null) {
-                    response.put(from.toString() + to.toString(), cost + 1);
-                }
-            }
-        }
-
-        return response;
-    }
-
-    private Map<String, Long> getRoomCosts(Map<SimplePos, String> m, int size, Map<String, Long> wayCosts) {
-        Map<String, Long> response = new TreeMap<>();
-
-        for (Direction from : Direction.values()) {
-            for (Direction to : Direction.values()) {
-                if (from == to) {
-                    continue;
-                }
-
-                var start = switch (from) {
-                case W -> new SimplePos(0, size / 2);
-                case N -> new SimplePos(size / 2, 0);
-                case E -> new SimplePos(size - 1, size / 2);
-                case S -> new SimplePos(size / 2, size - 1);
-                };
-
-                var end = switch (to) {
-                case W -> new SimplePos(0, size / 2);
-                case N -> new SimplePos(size / 2, 0);
-                case E -> new SimplePos(size - 1, size / 2);
-                case S -> new SimplePos(size / 2, size - 1);
-                };
-
-                Set<SimplePos> seen = new HashSet<>();
-                PriorityQueue<WayPoint> toChech = new PriorityQueue<>((a, b) -> Long.compare(a.cost, b.cost));
-                toChech.add(new WayPoint(start, 0));
-
-                Long cost = null;
-
-                while (!toChech.isEmpty()) {
-                    var cur = toChech.poll();
-                    if (seen.contains(cur.pos)) {
-                        continue;
-                    }
-                    seen.add(cur.pos);
-
-                    if (cur.pos.equals(end)) {
-                        cost = cur.cost;
-                        break;
-                    }
-
-                    for (var dir : Direction.values()) {
-                        var nb = cur.pos.moveNew(dir);
-                        if (nb.getX() < 0 || nb.getX() >= size || nb.getY() < 0 || nb.getY() >= size) {
-                            continue;
-                        }
-
-                        if (m.containsKey(nb)) {
-                            continue;
-                        }
-
-                        String wayCostKey = dir.reverse().toString() + dir.toString();
-                        Long stepCost = wayCosts.get(wayCostKey);
-                        if (stepCost == null) {
                             continue;
                         }
 
