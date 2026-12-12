@@ -183,7 +183,8 @@ public class Day12 extends SolutionTemplate {
         if (recursionsLeft == 0) {
             var r = rooms.get(roomName);
             var key = fromDir.toString() + toDir.toString();
-            return r.waysCosts.get(key);
+            var val = r.waysCosts.getOrDefault(key, Long.MAX_VALUE);
+            return val;
         }
 
         Room curRoom = rooms.get(roomName);
@@ -279,7 +280,7 @@ public class Day12 extends SolutionTemplate {
                             rooms //
                     );
 
-                    if (nbCost != null) {
+                    if (nbCost != Long.MAX_VALUE) {
                         var wp = new WayPoint(nb.moveNew(dirSecondStep), cur.cost + nbCost);
                         toChech.add(wp);
                     }
@@ -288,11 +289,7 @@ public class Day12 extends SolutionTemplate {
             }
         }
 
-        if (cost == null) {
-            hh.put(hash, Long.MAX_VALUE);
-        } else {
-            hh.put(hash, cost);
-        }
+        hh.put(hash, cost);
 
         return cost;
     }
